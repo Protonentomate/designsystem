@@ -19,7 +19,10 @@ export default defineNuxtConfig({
         },
         { hid: 'description', name: 'description', content: '' },
       ],
-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'stylesheet', href: '/bootstrap-theme.css' },
+      ],
       script: [{ src: 'https://platform.twitter.com/widgets.js', async: true }],
     },
   },

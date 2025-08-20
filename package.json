@@ -12,9 +12,11 @@
     "dev:nuxt": "cd app && npm run dev",
     "dev:all": "concurrently \"npm run dev:storybook \" \"npm run dev:nuxt\" ",
     "dev": "npm run dev:storybook",
-    "build-css": "NODE_ENV=css postcss css/main.postcss --ext css --dir dist",
-    "build": "concurrently \"NODE_ENV=css postcss css/main.postcss --ext css --dir dist \" \"cd app && npm run build-storybook\"",
-    "postinstall": "concurrently \"npm run build-css\" \"cd app && pnpm install\"",
+    "build-css:legacy": "NODE_ENV=css postcss css/main.postcss --ext css --dir dist",
+    "build-css:bootstrap": "sass css/bootstrap-theme/custom.scss dist/bootstrap-theme.css",
+    "build-css": "concurrently \"npm:build-css:legacy\" \"npm:build-css:bootstrap\"",
+    "build": "concurrently \"npm:build-css\" \"cd app && npm run build-storybook\"",
+    "postinstall": "concurrently \"npm:build-css\" \"cd app && pnpm install\"",
     "test": "cd app && npm run chromatic"
   },
   "repository": {
@@ -36,7 +38,9 @@
     "tailwindcss": "^3.4.14"
   },
   "devDependencies": {
-    "postcss": "^8.4.47"
+    "bootstrap": "^5.3.0",
+    "postcss": "^8.4.47",
+    "sass": "^1.70.0"
   },
   "packageManager": "pnpm@9.12.3+sha512.cce0f9de9c5a7c95bef944169cc5dfe8741abfb145078c0d508b868056848a87c81e626246cb60967cbd7fd29a6c062ef73ff840d96b3c86c40ac92cf4a813ee"
 }

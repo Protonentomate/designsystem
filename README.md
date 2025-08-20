@@ -62,6 +62,28 @@ $ npm run build
 $ npm run build-css
 ```
 
+## Bootstrap Theme
+
+This project now includes a Bootstrap-compatible theme that aims to replicate the look and feel of the Swiss Design System. This allows developers to use standard Bootstrap 5 markup and have it automatically styled to match the design system.
+
+### How it works
+
+The theme is built using SASS and is located in the `css/bootstrap-theme` directory. The main file is `custom.scss`, which overrides Bootstrap's default SASS variables and adds custom styles to match the design system.
+
+The theme is compiled into `dist/bootstrap-theme.css` and is automatically included in all pages of the Nuxt application.
+
+### Demo Pages
+
+To showcase the Bootstrap theme, the following demo pages have been created within the Nuxt application:
+
+-   **/bootstrap-complex**: A demonstration of a complex page layout with various components.
+-   **/bootstrap-index**: A demonstration of an index/home page layout.
+-   **/bootstrap-forms**: A comprehensive showcase of all form elements.
+-   **/bootstrap-search-results**: A demonstration of a search results page.
+-   **/bootstrap-news-list**: A demonstration of a news list page.
+
+You can view these pages by running the Nuxt development server (`npm run dev:nuxt`) and navigating to the corresponding URLs (e.g., `http://localhost:3000/bootstrap-complex`).
+
 # How to release
 
 - Edit the `package.json` file and increment the `version` of the package, for example `1.0.0`
